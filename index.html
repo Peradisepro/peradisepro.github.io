@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peradisepro: Shaders for Godot 4</title>
+<meta name="description" content="Drop-in shader packs for Godot 4: retro effects, transitions, weather, game feel and UI juice. Free sampler included.">
+<meta property="og:title" content="Peradisepro: Shaders for Godot 4">
+<meta property="og:description" content="Drop-in shader packs that make your Godot game feel good. Free sampler included.">
+<meta property="og:image" content="https://peradisepro.github.io/img/gamefeel.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/avatar.png">
+<style>
+  :root { --bg:#14121f; --card:#1e1b2e; --line:#2e2a45; --text:#ece9f7; --muted:#a39fbd; --pink:#ff6b8b; --gold:#ffcf5c; --teal:#35c4b5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:inherit; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  header { padding:56px 0 40px; display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
+  header img { width:120px; height:120px; border-radius:50%; border:3px solid var(--line); }
+  h1 { font-size:clamp(32px,5vw,52px); line-height:1.05; margin:0 0 10px; letter-spacing:-.02em; }
+  h1 span { color:var(--gold); }
+  .lede { color:var(--muted); font-size:18px; margin:0; max-width:560px; }
+  .links { margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+  .pill { text-decoration:none; padding:7px 14px; border:1px solid var(--line); border-radius:99px; font-size:14px; color:var(--muted); }
+  .pill:hover { border-color:var(--pink); color:var(--text); }
+  .reel { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; border-radius:14px; overflow:hidden; }
+  .reel img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; background:#000; }
+  h2 { font-size:28px; margin:56px 0 6px; letter-spacing:-.01em; }
+  .sub { color:var(--muted); margin:0 0 22px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; text-decoration:none; transition:transform .15s, border-color .15s; }
+  .card:hover { transform:translateY(-3px); border-color:var(--pink); }
+  .card img { width:100%; aspect-ratio:630/500; object-fit:cover; display:block; }
+  .card .body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .card h3 { margin:0; font-size:19px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; flex:1; }
+  .price { margin-top:10px; font-weight:700; color:var(--gold); }
+  .free { color:var(--teal); }
+  .bundle { margin-top:18px; background:linear-gradient(110deg,#3b1d5e,#5c1f4a); border-radius:14px; padding:24px 26px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  .bundle strong { font-size:20px; display:block; }
+  .bundle span { color:#e6d6f0; }
+  .btn { background:var(--gold); color:#1a1426; padding:11px 20px; border-radius:10px; font-weight:700; text-decoration:none; white-space:nowrap; }
+  .btn:hover { filter:brightness(1.08); }
+  .why { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+  .why div { border-left:3px solid var(--pink); padding:4px 0 4px 14px; }
+  .why b { display:block; margin-bottom:2px; }
+  .why span { color:var(--muted); font-size:15px; }
+  footer { margin:64px 0 40px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); padding-top:20px; }
+  @media (max-width:640px){ .reel { grid-template-columns:repeat(2,1fr); } header { padding-top:36px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="img/avatar.png" alt="Blip, the Peradisepro mascot">
+    <div>
+      <h1>Shaders that make your<br><span>Godot game feel good.</span></h1>
+      <p class="lede">Drop-in effects for Godot 4: retro screens, scene transitions, weather and game-feel juice. Each one is a single file with clean parameters, ready in seconds.</p>
+      <div class="links">
+        <a class="pill" href="https://peradisepro.itch.io">itch.io</a>
+        <a class="pill" href="https://github.com/Peradisepro">GitHub</a>
+        <a class="pill" href="https://bsky.app/profile/peradisepro.bsky.social">Bluesky</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="reel" aria-label="Shader previews">
+    <img src="img/crt.gif" alt="CRT screen shader" loading="lazy">
+    <img src="img/holo.gif" alt="Holographic foil card shader" loading="lazy">
+    <img src="img/shockwave.gif" alt="Shockwave shader" loading="lazy">
+    <img src="img/lightning.gif" alt="Lightning weather shader" loading="lazy">
+    <img src="img/wipe.gif" alt="Circle wipe transition" loading="lazy">
+    <img src="img/hitflash.gif" alt="Hit flash shader" loading="lazy">
+  </div>
+
+  <h2>Shader packs</h2>
+  <p class="sub">Every pack includes a playable demo scene, documented parameters and a commercial-use license.</p>
+  <div class="grid">
+    <a class="card" href="https://peradisepro.itch.io/retro-effects-shader-pack">
+      <img src="img/retro.png" alt="Retro Effects Shader Pack" loading="lazy">
+      <div class="body"><h3>Retro Effects</h3><p>8 shaders: pixelate, CRT screen, water ripple, outline, dissolve, palette swap, glow and hit flash.</p><div class="price">$8 · 8 shaders</div></div>
+    </a>
+    <a class="card" href="https://peradisepro.itch.io/weather-transitions-shader-pack">
+      <img src="img/weather.png" alt="Transitions and Weather Shader Pack" loading="lazy">
+      <div class="body"><h3>Transitions &amp; Weather</h3><p>10 shaders: circle, diamond, blinds and clock wipes, glitch, rain, snow, fog, lightning and day/night.</p><div class="price">$8 · 10 shaders</div></div>
+    </a>
+    <a class="card" href="https://peradisepro.itch.io/game-feel-ui-shader-pack">
+      <img src="img/gamefeel.png" alt="Game Feel and UI Shader Pack" loading="lazy">
+      <div class="body"><h3>Game Feel &amp; UI</h3><p>10 shaders plus a one-line helper script: shine, health bar, cooldown, holo foil, shockwave, speed lines and more.</p><div class="price">$8 · 10 shaders</div></div>
+    </a>
+  </div>
+
+  <div class="bundle">
+    <div><strong>Want all 28?</strong><span>Get every pack together for less on itch.io.</span></div>
+    <a class="btn" href="https://peradisepro.itch.io">See all packs →</a>
+  </div>
+
+  <h2>Free sampler</h2>
+  <p class="sub">Four shaders, MIT licensed. Use them in anything, no credit needed.</p>
+  <div class="grid">
+    <a class="card" href="https://github.com/Peradisepro/godot-free-2d-shader-sampler">
+      <img src="img/sampler.gif" alt="Free 2D Shader Sampler demo" loading="lazy" style="aspect-ratio:16/9">
+      <div class="body"><h3>Free 2D Shader Sampler</h3><p>Outline, hit flash, circle wipe and a particle-free snow overlay, with a demo scene.</p><div class="price free">Free · MIT</div></div>
+    </a>
+  </div>
+
+  <h2>Why these shaders</h2>
+  <div class="why">
+    <div><b>Drop in, done</b><span>Assign the material, tweak the sliders. No plugins to enable.</span></div>
+    <div><b>Runs everywhere</b><span>2D packs support the Compatibility renderer, so web and mobile work too.</span></div>
+    <div><b>Readable code</b><span>Commented shaders you can learn from and modify.</span></div>
+    <div><b>Ship it</b><span>Commercial use is fine in your games, with no royalties.</span></div>
+  </div>
+
+  <footer>© 2026 Peradisepro · Made with Godot 4 · Blip says hi 👋</footer>
+</div>
+</body>
+</html>
